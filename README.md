@@ -40,6 +40,40 @@ The person's job changes from *typing* to *reviewing*: they see the original inv
 
 Invoice fraud is common and costly. A typical scam is an email that looks like it comes from a known supplier and asks for payment to a "new" bank account. An AI that paid bills on its own would be an easy target. So the agent does the tedious reading and checking, but it **cannot approve anything itself**. Every decision is made by a named person and recorded in an audit log that can't be edited.
 
+### What reaches the accounting books
+
+A flag is a warning, not a block: many flags are normal, such as `unknown_vendor` on every first invoice from a new supplier. So a person can approve a flagged invoice after checking it. **Nothing touches the accounting until an invoice is approved *and* posted:**
+
+| Invoice's situation | Amount added to the accounting? |
+|---|---|
+| Flagged or ready, waiting for review | **No** |
+| Rejected by a person | **No, never** |
+| Approved, but not posted yet | **No** |
+| Approved, but posting was refused (totals don't add up, wrong currency, vendor missing) | **No** |
+| **Approved and posted** | **Yes:** the full total, exactly as printed, as a bill the business owes |
+
+Where each step sits in a normal accounts payable process:
+
+| Step | Changes the accounting? | Done by |
+|---|---|---|
+| Invoice collected, read and checked | No: it only exists in the agent's database | The agent |
+| Invoice approved or rejected | No: it's only marked "OK to post" or "never post" | **A person** |
+| Bill created in QuickBooks | **Yes**: records what is owed | The agent, after approval |
+| Bill paid | **Yes**: money leaves the bank | **A person**, in QuickBooks |
+| Bank reconciliation | No new amounts: matches payments to the bank statement | **A person**, in QuickBooks |
+
+**What a posted bill records**, for example the 360.18 USD invoice from Tidewell Plumbing:
+
+| Account | Effect | Meaning |
+|---|---|---|
+| Expense (`Uncategorized Expense`) | **+360.18** | What the business spent |
+| Accounts Payable | **+360.18** | What the business now owes the vendor |
+| Bank | **no change** | Nothing is paid until a person pays the bill |
+
+The agent follows the usual accounting flow rather than changing it: it automates receiving, checking and entering invoices, while approving and paying stay with people. If a wrong bill ever got through, a person can still correct or delete it in QuickBooks before paying; the agent itself never edits, pays or deletes anything there.
+
+*Simplification:* every line, tax included, goes to one expense account. A bookkeeper would normally use separate expense categories and record VAT or sales tax with tax codes. See [Limitations and roadmap](#limitations-and-roadmap).
+
 ### Project status
 
 This is a working portfolio project, and every stage has been run against the real services, using fake invoices:
@@ -54,7 +88,7 @@ This is a working portfolio project, and every stage has been run against the re
 
 ## Contents
 
-- [What it's for](#what-its-for) · [Who it's for](#who-its-for) · [Why a person still approves](#why-a-person-still-approves-every-invoice) · [Project status](#project-status)
+- [What it's for](#what-its-for) · [Who it's for](#who-its-for) · [Why a person still approves](#why-a-person-still-approves-every-invoice) · [What reaches the books](#what-reaches-the-accounting-books) · [Project status](#project-status)
 - [How it works](#how-it-works) (full guide: [docs/HOW-IT-WORKS.md](docs/HOW-IT-WORKS.md))
 - [Features](#features)
 - [Safety by design](#safety-by-design)
@@ -395,7 +429,7 @@ pytest -m live            # 4 tests against the real Claude API (costs a few cen
 ## Limitations and roadmap
 
 - **Sandbox only.** Connecting a real QuickBooks company needs Intuit's production approval, plus a deliberate switch by the user.
-- **One expense account** for all bill lines; per-vendor account mapping is a possible next step.
+- **One expense account** for all bill lines, tax included; per-vendor expense accounts and proper tax codes are possible next steps.
 - **No automatic scheduling yet.** Running `gmail-fetch` and `run` daily would need a spending limit first, since extraction costs money.
 - **Single user.** The review screen runs locally for one reviewer; there is no login system.
 - Xero support and Gmail "processed" labels are possible extensions.
