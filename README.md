@@ -25,6 +25,7 @@ It is built around one idea: **AI does the reading, a person makes the decision,
 - [Testing](#testing)
 - [Under the hood](#under-the-hood)
 - [Limitations and roadmap](#limitations-and-roadmap)
+- [License](#license)
 
 ---
 
@@ -363,3 +364,9 @@ pytest -m live            # 4 tests against the real Claude API (costs a few cen
 ## How this was built
 
 This project was built with [Claude Code](https://claude.com/claude-code), following the rules in [`CLAUDE-invoice-agent.md`](CLAUDE-invoice-agent.md): money rules, a test-first fix loop, and a "lessons learned" log that grew as the project did.
+
+---
+
+## License
+
+Released under the [MIT License](LICENSE). You may use, copy, change and share this code, including commercially, as long as the copyright notice is kept.
