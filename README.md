@@ -96,7 +96,7 @@ This is a working portfolio project, and every stage has been run against the re
 - [Tech stack](#tech-stack)
 - [Project structure](#project-structure)
 - [Getting started](#getting-started)
-- [Daily use](#daily-use)
+- [Daily use](#daily-use) (including [when it runs](#when-does-it-run))
 - [Testing](#testing)
 - [Under the hood](#under-the-hood)
 - [Limitations and roadmap](#limitations-and-roadmap)
@@ -393,6 +393,35 @@ Done: 1 posted, 0 not posted.
 
 Results are also written to `data/output/results.csv`, with formula injection neutralised so the file is safe to open in Excel.
 
+### When does it run?
+
+**Only when you start it.** There is no background service and no schedule. Each command runs once when you type it, then stops:
+
+| Command | Runs when | Then |
+|---|---|---|
+| `gmail-fetch` | You type it | Checks Gmail once, saves new invoices, stops |
+| `run` | You type it | Reads and checks the new files, stops |
+| `review` | You type it | Keeps the review page open until you press **Ctrl+C** |
+| `post` | You type it | Lists what it will post, waits for `yes`, posts, stops |
+
+If an invoice email arrives and nothing is run, it simply waits in Gmail: nothing is collected, read or charged. This is deliberate:
+- **Cost control:** reading invoices with Claude costs money, so you decide when that happens.
+- **Safety:** approving and posting always need a person, so they can't be automated anyway.
+
+### Running it automatically (possible, not built yet)
+
+Collecting and reading invoices could run by themselves, because they cost little and never change the accounting. The planned design is a **watcher**:
+
+1. A small background program checks the Gmail **Invoices** label every few minutes.
+2. When a new invoice email arrives, it saves the attachment and has Claude read and check it straight away.
+3. When you open the review screen, the invoice is already waiting, with any flags.
+4. **Approving and posting stay manual.** That part never becomes automatic.
+
+What it would need:
+- **A daily spending limit**, e.g. at most 20 invoices read per day, so a flood of emails can't cause a surprise bill. Once the limit is reached, new invoices wait for the next day.
+- **The computer to be on.** It would start with Windows (via Task Scheduler) and run while you're logged in. Emails that arrive while it's off are picked up when it starts again. A cloud server could run it around the clock instead, at a small monthly cost.
+- **Acceptance of a few minutes' delay.** Instant alerts are possible through Gmail push notifications (Google Cloud Pub/Sub), but they need much more setup for a gain of only a few minutes.
+
 ---
 
 ## Testing
@@ -430,7 +459,7 @@ pytest -m live            # 4 tests against the real Claude API (costs a few cen
 
 - **Sandbox only.** Connecting a real QuickBooks company needs Intuit's production approval, plus a deliberate switch by the user.
 - **One expense account** for all bill lines, tax included; per-vendor expense accounts and proper tax codes are possible next steps.
-- **No automatic scheduling yet.** Running `gmail-fetch` and `run` daily would need a spending limit first, since extraction costs money.
+- **No automatic running yet.** Everything runs when you start it. A background watcher that reads new invoices as they arrive, with a daily spending limit, is designed but not built: see [Running it automatically](#running-it-automatically-possible-not-built-yet).
 - **Single user.** The review screen runs locally for one reviewer; there is no login system.
 - Xero support and Gmail "processed" labels are possible extensions.
 
