@@ -1,0 +1,133 @@
+{% extends "base.html" %}
+{% block title %}Invoice #{{ s.id }}{% endblock %}
+{% block content %}
+{% if done %}<div class="banner ok">{{ done }}</div>{% endif %}
+{% if error %}<div class="banner bad">{{ error }}</div>{% endif %}
+
+<p><a href="{{ url_for('index') }}">&larr; All invoices</a></p>
+<h1>Invoice #{{ s.id }}: {{ (inv.vendor_name if inv else None) or s.source_file }}
+  <span class="pill {{ s.status.value }}">{{ s.status.value }}</span></h1>
+
+<div style="display:grid; grid-template-columns: minmax(0,1fr) minmax(0,1fr); gap:16px; align-items:start">
+
+  <section class="card" style="position:sticky; top:12px">
+    <h2>Original document</h2>
+    {% if doc_found %}
+      {% if doc_is_pdf %}
+        <object data="{{ url_for('document', invoice_id=s.id) }}" type="application/pdf"
+                style="width:100%; height:80vh; border:1px solid var(--line)">
+          <a href="{{ url_for('document', invoice_id=s.id) }}">Open the PDF</a>
+        </object>
+      {% else %}
+        <img src="{{ url_for('document', invoice_id=s.id) }}" alt="Original invoice"
+             style="max-width:100%; border:1px solid var(--line)">
+      {% endif %}
+      <p class="muted">{{ s.source_file }} &middot; SHA-256 <span class="code">{{ s.sha256[:16] }}…</span></p>
+    {% else %}
+      <p class="banner bad">The original file ({{ s.source_file }}) isn't in {{ docs_folder }}.
+        Check the numbers against the paper or emailed copy before approving.</p>
+    {% endif %}
+  </section>
+
+  <div>
+    {% if s.flags %}
+    <section class="card" style="border-color: var(--bad)">
+      <h2 style="color: var(--bad)">{{ s.flags|length }} flag{{ 's' if s.flags|length != 1 }} to check</h2>
+      <ul class="flags">
+        {% for f in s.flags %}<li><span class="code">{{ f.code }}</span> {{ f.message }}</li>{% endfor %}
+      </ul>
+    </section>
+    {% endif %}
+    {% if s.accounting_bill_id %}
+    <div class="banner ok">Posted to the QuickBooks sandbox as unpaid bill <strong>{{ s.accounting_bill_id }}</strong>.</div>
+    {% elif s.error and s.status == Status.APPROVED %}
+    <div class="banner bad">Approved, but not posted to QuickBooks: {{ s.error }}</div>
+    {% elif s.error %}<div class="banner bad">Extraction failed: {{ s.error }}</div>{% endif %}
+
+    {% if can_review %}
+    <section class="card">
+      <h2>Decision</h2>
+      <form method="post" action="{{ url_for('approve', invoice_id=s.id) }}">
+        <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+        {% if s.status == Status.FLAGGED %}
+        <label><input type="checkbox" name="flags_checked" value="yes" required>
+          I have checked every flag above against the original document.</label>
+        {% endif %}
+        <label>Note (optional)<input type="text" name="note" maxlength="500"></label>
+        <button class="approve" type="submit">Approve</button>
+      </form>
+      <hr style="border:0; border-top:1px solid var(--line); margin:16px 0">
+      <form method="post" action="{{ url_for('reject', invoice_id=s.id) }}">
+        <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+        <label>Reason for rejecting (required)
+          <textarea name="reason" rows="2" maxlength="1000" required></textarea></label>
+        <button class="reject" type="submit">Reject</button>
+      </form>
+    </section>
+    {% elif s.reviewed_by %}
+    <section class="card">
+      <h2>Decision</h2>
+      <p><strong>{{ s.status.value|capitalize }}</strong> by {{ s.reviewed_by }} on {{ s.reviewed_at[:19]|replace('T', ' ') }} UTC</p>
+      {% if s.review_note %}<p>{{ s.review_note }}</p>{% endif %}
+    </section>
+    {% endif %}
+
+    {% if inv %}
+    <section class="card">
+      <h2>Extracted data</h2>
+      {% set fields = [
+        ('Vendor', inv.vendor_name, 'vendor_name'),
+        ('Invoice number', inv.invoice_number, 'invoice_number'),
+        ('Invoice date', (inv.invoice_date|string) ~ ' (printed: ' ~ inv.invoice_date_raw ~ ')' if inv.invoice_date else inv.invoice_date_raw, 'invoice_date'),
+        ('Due date', (inv.due_date|string) ~ ' (printed: ' ~ inv.due_date_raw ~ ')' if inv.due_date else inv.due_date_raw, 'due_date'),
+        ('Currency', inv.currency, 'currency'),
+        ('Bank account', inv.bank_account_masked, 'bank_account_number'),
+      ] %}
+      <table>
+        {% for label, value, key in fields %}
+        <tr><th style="width:35%">{{ label }}</th>
+            <td>{% if value %}{{ value }}{% else %}<span class="muted">not on document</span>{% endif %}</td>
+            <td class="muted num">{% if inv.provenance.get(key) and inv.provenance[key].page %}p. {{ inv.provenance[key].page }}{% endif %}</td></tr>
+        {% endfor %}
+      </table>
+    </section>
+
+    <section class="card">
+      <h2>Line items</h2>
+      <table>
+        <thead><tr><th>Description</th><th class="num">Qty</th><th class="num">Unit price</th><th class="num">Amount</th></tr></thead>
+        <tbody>
+        {% for li in inv.line_items %}
+          <tr><td>{{ li.description or '' }}</td>
+              <td class="num">{{ li.quantity if li.quantity is not none else '' }}</td>
+              <td class="num">{{ li.unit_price if li.unit_price is not none else '' }}</td>
+              <td class="num">{{ li.amount if li.amount is not none else '?' }}</td></tr>
+        {% else %}
+          <tr><td colspan="4" class="muted">No line items found.</td></tr>
+        {% endfor %}
+        </tbody>
+        <tfoot>
+          {% for label, value in [('Subtotal', inv.subtotal), ('Discount', inv.discount), ('Tax', inv.tax), ('Shipping', inv.shipping)] %}
+            {% if value is not none %}<tr><td colspan="3" class="num muted">{{ label }}</td><td class="num">{{ value }}</td></tr>{% endif %}
+          {% endfor %}
+          <tr><td colspan="3" class="num"><strong>Total</strong></td>
+              <td class="num"><strong>{{ inv.total if inv.total is not none else '?' }} {{ inv.currency or '???' }}</strong></td></tr>
+        </tfoot>
+      </table>
+      <p class="muted">Read by {{ inv.model or 'unknown model' }}. Numbers are shown exactly as extracted; nothing has been corrected.</p>
+    </section>
+    {% endif %}
+
+    <section class="card">
+      <h2>History</h2>
+      <table>
+        {% for e in audit %}
+        <tr><td class="muted" style="white-space:nowrap">{{ e.at[:19]|replace('T', ' ') }}</td>
+            <td>{{ e.actor }}</td>
+            <td>{{ e.action }}{% if e.to_status %} &rarr; {{ e.to_status }}{% endif %}</td></tr>
+        {% endfor %}
+      </table>
+    </section>
+  </div>
+</div>
+{% endblock %}

@@ -1,0 +1,78 @@
+{
+  "model": "claude-opus-5-5",
+  "stop_reason": "end_turn",
+  "parsed_output": {
+    "vendor_name": {
+      "value": "Brightpine Supply Co.",
+      "page": 1
+    },
+    "invoice_number": {
+      "value": "INV-1042",
+      "page": 1
+    },
+    "invoice_date": {
+      "value": "2026-11-02",
+      "page": 1
+    },
+    "due_date": {
+      "value": "2026-12-02",
+      "page": 1
+    },
+    "currency": {
+      "value": "USD",
+      "page": 1
+    },
+    "line_items": [
+      {
+        "description": "Recycled copy paper (ream)",
+        "quantity": "10",
+        "unit_price": "8.50",
+        "amount": "85.00",
+        "page": 1
+      },
+      {
+        "description": "Ballpoint pens (box)",
+        "quantity": "4",
+        "unit_price": "6.25",
+        "amount": "25.00",
+        "page": 1
+      },
+      {
+        "description": "Desk organizer",
+        "quantity": "2",
+        "unit_price": "19.99",
+        "amount": "39.98",
+        "page": 1
+      }
+    ],
+    "subtotal": {
+      "value": "149.98",
+      "page": 1
+    },
+    "discount": {
+      "value": null,
+      "page": null
+    },
+    "tax": {
+      "value": "12.00",
+      "page": 1
+    },
+    "shipping": {
+      "value": null,
+      "page": null
+    },
+    "total": {
+      "value": "161.98",
+      "page": 1
+    },
+    "bank_account_number": {
+      "value": null,
+      "page": null
+    },
+    "bank_routing": {
+      "value": null,
+      "page": null
+    },
+    "suspicious_content": []
+  }
+}

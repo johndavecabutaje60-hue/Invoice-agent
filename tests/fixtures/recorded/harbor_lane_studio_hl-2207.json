@@ -1,0 +1,71 @@
+{
+  "model": "claude-opus-5-5",
+  "stop_reason": "end_turn",
+  "parsed_output": {
+    "vendor_name": {
+      "value": "HARBOR LANE STUDIO",
+      "page": 1
+    },
+    "invoice_number": {
+      "value": "HL-2207",
+      "page": 1
+    },
+    "invoice_date": {
+      "value": "14 March 2026",
+      "page": 1
+    },
+    "due_date": {
+      "value": "13 April 2026",
+      "page": 1
+    },
+    "currency": {
+      "value": "EUR",
+      "page": 1
+    },
+    "line_items": [
+      {
+        "description": "Logo design",
+        "quantity": "1",
+        "unit_price": "450.00",
+        "amount": "450.00",
+        "page": 1
+      },
+      {
+        "description": "Business card layout",
+        "quantity": "2",
+        "unit_price": "75.00",
+        "amount": "150.00",
+        "page": 1
+      }
+    ],
+    "subtotal": {
+      "value": "600.00",
+      "page": 1
+    },
+    "discount": {
+      "value": "60.00",
+      "page": 1
+    },
+    "tax": {
+      "value": "108.00",
+      "page": 1
+    },
+    "shipping": {
+      "value": "15.00",
+      "page": 1
+    },
+    "total": {
+      "value": "663.00",
+      "page": 1
+    },
+    "bank_account_number": {
+      "value": null,
+      "page": null
+    },
+    "bank_routing": {
+      "value": null,
+      "page": null
+    },
+    "suspicious_content": []
+  }
+}

@@ -1,0 +1,38 @@
+{% extends "base.html" %}
+{% block content %}
+{% if message %}<div class="banner ok">{{ message }}</div>{% endif %}
+<h1>Invoices</h1>
+<p class="tabs">
+  {% for f in filters %}
+    <a href="{{ url_for('index', status=f) }}" class="{{ 'on' if f == current }}">
+      {{ 'To review' if f == 'review' else f|capitalize }} ({{ counts[f] }})</a>
+  {% endfor %}
+</p>
+<div class="card">
+{% if rows %}
+<table>
+  <thead>
+    <tr><th>#</th><th>Status</th><th>Vendor</th><th>Invoice no.</th><th>Date</th>
+        <th class="num">Total</th><th>Flags</th></tr>
+  </thead>
+  <tbody>
+  {% for s in rows %}
+    {% set inv = s.invoice %}
+    <tr>
+      <td><a href="{{ url_for('detail', invoice_id=s.id) }}">{{ s.id }}</a></td>
+      <td><span class="pill {{ s.status.value }}">{{ s.status.value }}</span></td>
+      <td><a href="{{ url_for('detail', invoice_id=s.id) }}">{{ (inv.vendor_name if inv else None) or s.source_file }}</a></td>
+      <td>{{ inv.invoice_number if inv and inv.invoice_number else '' }}</td>
+      <td>{{ inv.invoice_date or inv.invoice_date_raw or '' if inv else '' }}</td>
+      <td class="num">{% if inv and inv.total is not none %}{{ inv.total }} {{ inv.currency or '???' }}{% endif %}</td>
+      <td>{% for f in s.flags %}<span class="code">{{ f.code }}</span> {% endfor %}
+          {% if s.error %}<span class="muted">error: {{ s.error }}</span>{% endif %}</td>
+    </tr>
+  {% endfor %}
+  </tbody>
+</table>
+{% else %}
+<p class="muted">No invoices here.</p>
+{% endif %}
+</div>
+{% endblock %}

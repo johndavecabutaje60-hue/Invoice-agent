@@ -1,0 +1,107 @@
+{
+  "vendor_name": "HARBOR LANE STUDIO",
+  "invoice_number": "HL-2207",
+  "invoice_date": "2026-03-14",
+  "invoice_date_raw": "14 March 2026",
+  "due_date": "2026-04-13",
+  "due_date_raw": "13 April 2026",
+  "currency": "EUR",
+  "line_items": [
+    {
+      "description": "Logo design",
+      "quantity": "1",
+      "unit_price": "450.00",
+      "amount": "450.00",
+      "source": {
+        "source_file": "harbor_lane_studio_hl-2207.png",
+        "sha256": "6b10e73f78cac3e9135fc370b242a695a6af1a114354804b52a1b5400454d225",
+        "page": 1
+      }
+    },
+    {
+      "description": "Business card layout",
+      "quantity": "2",
+      "unit_price": "75.00",
+      "amount": "150.00",
+      "source": {
+        "source_file": "harbor_lane_studio_hl-2207.png",
+        "sha256": "6b10e73f78cac3e9135fc370b242a695a6af1a114354804b52a1b5400454d225",
+        "page": 1
+      }
+    }
+  ],
+  "subtotal": "600.00",
+  "discount": "60.00",
+  "tax": "108.00",
+  "shipping": "15.00",
+  "total": "663.00",
+  "bank_account_masked": null,
+  "bank_fingerprint": null,
+  "source_file": "harbor_lane_studio_hl-2207.png",
+  "source_sha256": "6b10e73f78cac3e9135fc370b242a695a6af1a114354804b52a1b5400454d225",
+  "provenance": {
+    "vendor_name": {
+      "source_file": "harbor_lane_studio_hl-2207.png",
+      "sha256": "6b10e73f78cac3e9135fc370b242a695a6af1a114354804b52a1b5400454d225",
+      "page": 1
+    },
+    "invoice_number": {
+      "source_file": "harbor_lane_studio_hl-2207.png",
+      "sha256": "6b10e73f78cac3e9135fc370b242a695a6af1a114354804b52a1b5400454d225",
+      "page": 1
+    },
+    "invoice_date": {
+      "source_file": "harbor_lane_studio_hl-2207.png",
+      "sha256": "6b10e73f78cac3e9135fc370b242a695a6af1a114354804b52a1b5400454d225",
+      "page": 1
+    },
+    "due_date": {
+      "source_file": "harbor_lane_studio_hl-2207.png",
+      "sha256": "6b10e73f78cac3e9135fc370b242a695a6af1a114354804b52a1b5400454d225",
+      "page": 1
+    },
+    "currency": {
+      "source_file": "harbor_lane_studio_hl-2207.png",
+      "sha256": "6b10e73f78cac3e9135fc370b242a695a6af1a114354804b52a1b5400454d225",
+      "page": 1
+    },
+    "subtotal": {
+      "source_file": "harbor_lane_studio_hl-2207.png",
+      "sha256": "6b10e73f78cac3e9135fc370b242a695a6af1a114354804b52a1b5400454d225",
+      "page": 1
+    },
+    "discount": {
+      "source_file": "harbor_lane_studio_hl-2207.png",
+      "sha256": "6b10e73f78cac3e9135fc370b242a695a6af1a114354804b52a1b5400454d225",
+      "page": 1
+    },
+    "tax": {
+      "source_file": "harbor_lane_studio_hl-2207.png",
+      "sha256": "6b10e73f78cac3e9135fc370b242a695a6af1a114354804b52a1b5400454d225",
+      "page": 1
+    },
+    "shipping": {
+      "source_file": "harbor_lane_studio_hl-2207.png",
+      "sha256": "6b10e73f78cac3e9135fc370b242a695a6af1a114354804b52a1b5400454d225",
+      "page": 1
+    },
+    "total": {
+      "source_file": "harbor_lane_studio_hl-2207.png",
+      "sha256": "6b10e73f78cac3e9135fc370b242a695a6af1a114354804b52a1b5400454d225",
+      "page": 1
+    },
+    "bank_account_number": {
+      "source_file": "harbor_lane_studio_hl-2207.png",
+      "sha256": "6b10e73f78cac3e9135fc370b242a695a6af1a114354804b52a1b5400454d225",
+      "page": null
+    },
+    "bank_routing": {
+      "source_file": "harbor_lane_studio_hl-2207.png",
+      "sha256": "6b10e73f78cac3e9135fc370b242a695a6af1a114354804b52a1b5400454d225",
+      "page": null
+    }
+  },
+  "suspicious_content": [],
+  "parse_issues": [],
+  "model": "claude-opus-5-5"
+}

@@ -1,0 +1,118 @@
+{
+  "vendor_name": "Copperleaf Catering Ltd",
+  "invoice_number": "CC-0388",
+  "invoice_date": "2026-11-20",
+  "invoice_date_raw": "November 20, 2026",
+  "due_date": "2026-12-20",
+  "due_date_raw": "December 20, 2026",
+  "currency": "GBP",
+  "line_items": [
+    {
+      "description": "Sandwich platter",
+      "quantity": "3",
+      "unit_price": "42.00",
+      "amount": "126.00",
+      "source": {
+        "source_file": "copperleaf_catering_cc-0388.pdf",
+        "sha256": "bf49b3053f46a087c9d3bbab0769b4db1d6b479a1694c6a943f9bad83afae6e6",
+        "page": 1
+      }
+    },
+    {
+      "description": "Fruit bowl",
+      "quantity": "2",
+      "unit_price": "18.50",
+      "amount": "37.00",
+      "source": {
+        "source_file": "copperleaf_catering_cc-0388.pdf",
+        "sha256": "bf49b3053f46a087c9d3bbab0769b4db1d6b479a1694c6a943f9bad83afae6e6",
+        "page": 1
+      }
+    },
+    {
+      "description": "Coffee service",
+      "quantity": "1",
+      "unit_price": "55.00",
+      "amount": "55.00",
+      "source": {
+        "source_file": "copperleaf_catering_cc-0388.pdf",
+        "sha256": "bf49b3053f46a087c9d3bbab0769b4db1d6b479a1694c6a943f9bad83afae6e6",
+        "page": 1
+      }
+    }
+  ],
+  "subtotal": "218.00",
+  "discount": null,
+  "tax": "43.60",
+  "shipping": null,
+  "total": "271.60",
+  "bank_account_masked": null,
+  "bank_fingerprint": null,
+  "source_file": "copperleaf_catering_cc-0388.pdf",
+  "source_sha256": "bf49b3053f46a087c9d3bbab0769b4db1d6b479a1694c6a943f9bad83afae6e6",
+  "provenance": {
+    "vendor_name": {
+      "source_file": "copperleaf_catering_cc-0388.pdf",
+      "sha256": "bf49b3053f46a087c9d3bbab0769b4db1d6b479a1694c6a943f9bad83afae6e6",
+      "page": 1
+    },
+    "invoice_number": {
+      "source_file": "copperleaf_catering_cc-0388.pdf",
+      "sha256": "bf49b3053f46a087c9d3bbab0769b4db1d6b479a1694c6a943f9bad83afae6e6",
+      "page": 1
+    },
+    "invoice_date": {
+      "source_file": "copperleaf_catering_cc-0388.pdf",
+      "sha256": "bf49b3053f46a087c9d3bbab0769b4db1d6b479a1694c6a943f9bad83afae6e6",
+      "page": 1
+    },
+    "due_date": {
+      "source_file": "copperleaf_catering_cc-0388.pdf",
+      "sha256": "bf49b3053f46a087c9d3bbab0769b4db1d6b479a1694c6a943f9bad83afae6e6",
+      "page": 1
+    },
+    "currency": {
+      "source_file": "copperleaf_catering_cc-0388.pdf",
+      "sha256": "bf49b3053f46a087c9d3bbab0769b4db1d6b479a1694c6a943f9bad83afae6e6",
+      "page": 1
+    },
+    "subtotal": {
+      "source_file": "copperleaf_catering_cc-0388.pdf",
+      "sha256": "bf49b3053f46a087c9d3bbab0769b4db1d6b479a1694c6a943f9bad83afae6e6",
+      "page": 1
+    },
+    "discount": {
+      "source_file": "copperleaf_catering_cc-0388.pdf",
+      "sha256": "bf49b3053f46a087c9d3bbab0769b4db1d6b479a1694c6a943f9bad83afae6e6",
+      "page": null
+    },
+    "tax": {
+      "source_file": "copperleaf_catering_cc-0388.pdf",
+      "sha256": "bf49b3053f46a087c9d3bbab0769b4db1d6b479a1694c6a943f9bad83afae6e6",
+      "page": 1
+    },
+    "shipping": {
+      "source_file": "copperleaf_catering_cc-0388.pdf",
+      "sha256": "bf49b3053f46a087c9d3bbab0769b4db1d6b479a1694c6a943f9bad83afae6e6",
+      "page": null
+    },
+    "total": {
+      "source_file": "copperleaf_catering_cc-0388.pdf",
+      "sha256": "bf49b3053f46a087c9d3bbab0769b4db1d6b479a1694c6a943f9bad83afae6e6",
+      "page": 1
+    },
+    "bank_account_number": {
+      "source_file": "copperleaf_catering_cc-0388.pdf",
+      "sha256": "bf49b3053f46a087c9d3bbab0769b4db1d6b479a1694c6a943f9bad83afae6e6",
+      "page": null
+    },
+    "bank_routing": {
+      "source_file": "copperleaf_catering_cc-0388.pdf",
+      "sha256": "bf49b3053f46a087c9d3bbab0769b4db1d6b479a1694c6a943f9bad83afae6e6",
+      "page": null
+    }
+  },
+  "suspicious_content": [],
+  "parse_issues": [],
+  "model": "claude-opus-5-5"
+}

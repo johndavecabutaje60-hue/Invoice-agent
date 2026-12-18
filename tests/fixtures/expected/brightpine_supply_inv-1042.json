@@ -1,0 +1,118 @@
+{
+  "vendor_name": "Brightpine Supply Co.",
+  "invoice_number": "INV-1042",
+  "invoice_date": "2026-11-02",
+  "invoice_date_raw": "2026-11-02",
+  "due_date": "2026-12-02",
+  "due_date_raw": "2026-12-02",
+  "currency": "USD",
+  "line_items": [
+    {
+      "description": "Recycled copy paper (ream)",
+      "quantity": "10",
+      "unit_price": "8.50",
+      "amount": "85.00",
+      "source": {
+        "source_file": "brightpine_supply_inv-1042.pdf",
+        "sha256": "9f3eb75189235368b41d45c4c7dbad2312319c3b199a69080f7b62663c307acb",
+        "page": 1
+      }
+    },
+    {
+      "description": "Ballpoint pens (box)",
+      "quantity": "4",
+      "unit_price": "6.25",
+      "amount": "25.00",
+      "source": {
+        "source_file": "brightpine_supply_inv-1042.pdf",
+        "sha256": "9f3eb75189235368b41d45c4c7dbad2312319c3b199a69080f7b62663c307acb",
+        "page": 1
+      }
+    },
+    {
+      "description": "Desk organizer",
+      "quantity": "2",
+      "unit_price": "19.99",
+      "amount": "39.98",
+      "source": {
+        "source_file": "brightpine_supply_inv-1042.pdf",
+        "sha256": "9f3eb75189235368b41d45c4c7dbad2312319c3b199a69080f7b62663c307acb",
+        "page": 1
+      }
+    }
+  ],
+  "subtotal": "149.98",
+  "discount": null,
+  "tax": "12.00",
+  "shipping": null,
+  "total": "161.98",
+  "bank_account_masked": null,
+  "bank_fingerprint": null,
+  "source_file": "brightpine_supply_inv-1042.pdf",
+  "source_sha256": "9f3eb75189235368b41d45c4c7dbad2312319c3b199a69080f7b62663c307acb",
+  "provenance": {
+    "vendor_name": {
+      "source_file": "brightpine_supply_inv-1042.pdf",
+      "sha256": "9f3eb75189235368b41d45c4c7dbad2312319c3b199a69080f7b62663c307acb",
+      "page": 1
+    },
+    "invoice_number": {
+      "source_file": "brightpine_supply_inv-1042.pdf",
+      "sha256": "9f3eb75189235368b41d45c4c7dbad2312319c3b199a69080f7b62663c307acb",
+      "page": 1
+    },
+    "invoice_date": {
+      "source_file": "brightpine_supply_inv-1042.pdf",
+      "sha256": "9f3eb75189235368b41d45c4c7dbad2312319c3b199a69080f7b62663c307acb",
+      "page": 1
+    },
+    "due_date": {
+      "source_file": "brightpine_supply_inv-1042.pdf",
+      "sha256": "9f3eb75189235368b41d45c4c7dbad2312319c3b199a69080f7b62663c307acb",
+      "page": 1
+    },
+    "currency": {
+      "source_file": "brightpine_supply_inv-1042.pdf",
+      "sha256": "9f3eb75189235368b41d45c4c7dbad2312319c3b199a69080f7b62663c307acb",
+      "page": 1
+    },
+    "subtotal": {
+      "source_file": "brightpine_supply_inv-1042.pdf",
+      "sha256": "9f3eb75189235368b41d45c4c7dbad2312319c3b199a69080f7b62663c307acb",
+      "page": 1
+    },
+    "discount": {
+      "source_file": "brightpine_supply_inv-1042.pdf",
+      "sha256": "9f3eb75189235368b41d45c4c7dbad2312319c3b199a69080f7b62663c307acb",
+      "page": null
+    },
+    "tax": {
+      "source_file": "brightpine_supply_inv-1042.pdf",
+      "sha256": "9f3eb75189235368b41d45c4c7dbad2312319c3b199a69080f7b62663c307acb",
+      "page": 1
+    },
+    "shipping": {
+      "source_file": "brightpine_supply_inv-1042.pdf",
+      "sha256": "9f3eb75189235368b41d45c4c7dbad2312319c3b199a69080f7b62663c307acb",
+      "page": null
+    },
+    "total": {
+      "source_file": "brightpine_supply_inv-1042.pdf",
+      "sha256": "9f3eb75189235368b41d45c4c7dbad2312319c3b199a69080f7b62663c307acb",
+      "page": 1
+    },
+    "bank_account_number": {
+      "source_file": "brightpine_supply_inv-1042.pdf",
+      "sha256": "9f3eb75189235368b41d45c4c7dbad2312319c3b199a69080f7b62663c307acb",
+      "page": null
+    },
+    "bank_routing": {
+      "source_file": "brightpine_supply_inv-1042.pdf",
+      "sha256": "9f3eb75189235368b41d45c4c7dbad2312319c3b199a69080f7b62663c307acb",
+      "page": null
+    }
+  },
+  "suspicious_content": [],
+  "parse_issues": [],
+  "model": "claude-opus-5-5"
+}

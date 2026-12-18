@@ -1,0 +1,78 @@
+{
+  "model": "claude-opus-5-5",
+  "stop_reason": "end_turn",
+  "parsed_output": {
+    "vendor_name": {
+      "value": "Copperleaf Catering Ltd",
+      "page": 1
+    },
+    "invoice_number": {
+      "value": "CC-0388",
+      "page": 1
+    },
+    "invoice_date": {
+      "value": "November 20, 2026",
+      "page": 1
+    },
+    "due_date": {
+      "value": "December 20, 2026",
+      "page": 1
+    },
+    "currency": {
+      "value": "GBP",
+      "page": 1
+    },
+    "line_items": [
+      {
+        "description": "Sandwich platter",
+        "quantity": "3",
+        "unit_price": "42.00",
+        "amount": "126.00",
+        "page": 1
+      },
+      {
+        "description": "Fruit bowl",
+        "quantity": "2",
+        "unit_price": "18.50",
+        "amount": "37.00",
+        "page": 1
+      },
+      {
+        "description": "Coffee service",
+        "quantity": "1",
+        "unit_price": "55.00",
+        "amount": "55.00",
+        "page": 1
+      }
+    ],
+    "subtotal": {
+      "value": "218.00",
+      "page": 1
+    },
+    "discount": {
+      "value": null,
+      "page": null
+    },
+    "tax": {
+      "value": "43.60",
+      "page": 1
+    },
+    "shipping": {
+      "value": null,
+      "page": null
+    },
+    "total": {
+      "value": "271.60",
+      "page": 1
+    },
+    "bank_account_number": {
+      "value": null,
+      "page": null
+    },
+    "bank_routing": {
+      "value": null,
+      "page": null
+    },
+    "suspicious_content": []
+  }
+}

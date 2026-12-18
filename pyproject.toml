@@ -1,0 +1,40 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "invoice-agent"
+version = "0.1.0"
+description = "Collects invoices, extracts their data with Claude, checks them, and (later) posts approved bills."
+requires-python = ">=3.12"
+dependencies = [
+    "anthropic>=2.22,<3",
+    "pydantic>=2.7",
+    "python-dotenv>=1.0",
+    "flask>=3.0",
+    "httpx>=0.28,<1",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=8",
+    "ruff>=0.6",
+    "fpdf2>=2.7",   # only to regenerate the fake fixture PDFs
+    "pillow>=10.1", # only to regenerate the fake fixture PNG
+]
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/invoice_agent"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-m 'not live'"
+markers = ["live: calls the real Claude API (costs money; ask before running)"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py312"
+src = ["src", "tests"]
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "B", "UP", "SIM"]

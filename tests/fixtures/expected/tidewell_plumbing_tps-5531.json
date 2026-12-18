@@ -1,0 +1,107 @@
+{
+  "vendor_name": "Tidewell Plumbing Services",
+  "invoice_number": "TPS-5531",
+  "invoice_date": "2026-12-01",
+  "invoice_date_raw": "2026-12-01",
+  "due_date": "2027-01-15",
+  "due_date_raw": "2027-01-15",
+  "currency": "USD",
+  "line_items": [
+    {
+      "description": "Leak repair labour (hours)",
+      "quantity": "3",
+      "unit_price": "95.00",
+      "amount": "285.00",
+      "source": {
+        "source_file": "tidewell_plumbing_tps-5531.pdf",
+        "sha256": "9260dfa21646417081bc62e9763af1d20a184be36c2c3483b28e328107bb82d1",
+        "page": 1
+      }
+    },
+    {
+      "description": "Replacement valve",
+      "quantity": "1",
+      "unit_price": "48.50",
+      "amount": "48.50",
+      "source": {
+        "source_file": "tidewell_plumbing_tps-5531.pdf",
+        "sha256": "9260dfa21646417081bc62e9763af1d20a184be36c2c3483b28e328107bb82d1",
+        "page": 1
+      }
+    }
+  ],
+  "subtotal": "333.50",
+  "discount": null,
+  "tax": "26.68",
+  "shipping": null,
+  "total": "360.18",
+  "bank_account_masked": "****6789",
+  "bank_fingerprint": "b7d17d733b125de6ac8f2194826a036ce6c85b84cb91369a1bc6be8a607a2c4b",
+  "source_file": "tidewell_plumbing_tps-5531.pdf",
+  "source_sha256": "9260dfa21646417081bc62e9763af1d20a184be36c2c3483b28e328107bb82d1",
+  "provenance": {
+    "vendor_name": {
+      "source_file": "tidewell_plumbing_tps-5531.pdf",
+      "sha256": "9260dfa21646417081bc62e9763af1d20a184be36c2c3483b28e328107bb82d1",
+      "page": 1
+    },
+    "invoice_number": {
+      "source_file": "tidewell_plumbing_tps-5531.pdf",
+      "sha256": "9260dfa21646417081bc62e9763af1d20a184be36c2c3483b28e328107bb82d1",
+      "page": 1
+    },
+    "invoice_date": {
+      "source_file": "tidewell_plumbing_tps-5531.pdf",
+      "sha256": "9260dfa21646417081bc62e9763af1d20a184be36c2c3483b28e328107bb82d1",
+      "page": 1
+    },
+    "due_date": {
+      "source_file": "tidewell_plumbing_tps-5531.pdf",
+      "sha256": "9260dfa21646417081bc62e9763af1d20a184be36c2c3483b28e328107bb82d1",
+      "page": 1
+    },
+    "currency": {
+      "source_file": "tidewell_plumbing_tps-5531.pdf",
+      "sha256": "9260dfa21646417081bc62e9763af1d20a184be36c2c3483b28e328107bb82d1",
+      "page": 1
+    },
+    "subtotal": {
+      "source_file": "tidewell_plumbing_tps-5531.pdf",
+      "sha256": "9260dfa21646417081bc62e9763af1d20a184be36c2c3483b28e328107bb82d1",
+      "page": 1
+    },
+    "discount": {
+      "source_file": "tidewell_plumbing_tps-5531.pdf",
+      "sha256": "9260dfa21646417081bc62e9763af1d20a184be36c2c3483b28e328107bb82d1",
+      "page": null
+    },
+    "tax": {
+      "source_file": "tidewell_plumbing_tps-5531.pdf",
+      "sha256": "9260dfa21646417081bc62e9763af1d20a184be36c2c3483b28e328107bb82d1",
+      "page": 1
+    },
+    "shipping": {
+      "source_file": "tidewell_plumbing_tps-5531.pdf",
+      "sha256": "9260dfa21646417081bc62e9763af1d20a184be36c2c3483b28e328107bb82d1",
+      "page": null
+    },
+    "total": {
+      "source_file": "tidewell_plumbing_tps-5531.pdf",
+      "sha256": "9260dfa21646417081bc62e9763af1d20a184be36c2c3483b28e328107bb82d1",
+      "page": 1
+    },
+    "bank_account_number": {
+      "source_file": "tidewell_plumbing_tps-5531.pdf",
+      "sha256": "9260dfa21646417081bc62e9763af1d20a184be36c2c3483b28e328107bb82d1",
+      "page": 1
+    },
+    "bank_routing": {
+      "source_file": "tidewell_plumbing_tps-5531.pdf",
+      "sha256": "9260dfa21646417081bc62e9763af1d20a184be36c2c3483b28e328107bb82d1",
+      "page": 1
+    }
+  },
+  "suspicious_content": [],
+  "parse_issues": [],
+  "model": "claude-opus-5-5"
+}

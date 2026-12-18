@@ -1,0 +1,4 @@
+# Fixture hashes are checked byte-for-byte: never convert line endings in these
+*.pdf binary
+*.png binary
+*.jpg binary
