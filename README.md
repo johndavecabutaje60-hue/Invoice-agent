@@ -6,6 +6,46 @@ It is built around one idea: **AI does the reading, a person makes the decision,
 
 ![Review screen: an image invoice next to the data Claude extracted](docs/screenshots/03-image-invoice-detail.png)
 
+### What it's for
+
+Every business that buys things receives invoices, usually as PDF attachments by email. Turning them into bills in the accounting system is still mostly manual work. Someone has to:
+
+1. find each invoice email and download the attachment;
+2. type the vendor, invoice number, dates, line items and amounts into the accounting software;
+3. notice mistakes, such as totals that don't add up or the same invoice sent twice;
+4. notice fraud, such as a fake vendor, or a familiar vendor suddenly asking to be paid into a new bank account.
+
+This is slow and repetitive, and errors are expensive: one typo, one duplicate or one fraudulent invoice means real money paid out wrongly.
+
+**Invoice Agent automates steps 1 to 4, and leaves the decision to a person:**
+
+| Task | Before | With Invoice Agent |
+|---|---|---|
+| Collect invoices from email | Open each email, download each file | Picked up automatically from one Gmail label |
+| Enter the data | Type every field by hand | Read by Claude, with the page each value came from |
+| Spot errors and duplicates | Rely on someone noticing | Checked automatically and highlighted in red |
+| Spot fraud signals | Rely on someone remembering past invoices | New vendors, unusual amounts and changed bank details are flagged |
+| Decide | A person | **Still a person**: approve or reject on one screen |
+| Enter the bill in QuickBooks | Type it again | Created automatically, only after approval |
+
+The person's job changes from *typing* to *reviewing*: they see the original invoice next to the extracted data, with anything suspicious already pointed out, and click **Approve** or **Reject**.
+
+### Who it's for
+
+- **Small businesses and freelancers** with a steady flow of supplier invoices.
+- **Bookkeepers and accountants** processing invoices for several clients.
+- **Accounts payable teams** that want fewer typing errors and stronger fraud checks.
+
+### Why a person still approves every invoice
+
+Invoice fraud is common and costly. A typical scam is an email that looks like it comes from a known supplier and asks for payment to a "new" bank account. An AI that paid bills on its own would be an easy target. So the agent does the tedious reading and checking, but it **cannot approve anything itself**. Every decision is made by a named person and recorded in an audit log that can't be edited.
+
+### Project status
+
+This is a working portfolio project, and every stage has been run against the real services, using fake invoices:
+- one was emailed to a real Gmail account, fetched by the agent and read by Claude;
+- another was approved and posted as a bill in a QuickBooks **sandbox**, a practice company with fake data. Using it on a real company's books would require Intuit to approve the app for production QuickBooks access.
+
 > All invoices, vendors and amounts shown in this repository are **fake** samples made for testing.
 >
 > **New here?** Read [How Invoice Agent works](docs/HOW-IT-WORKS.md): a plain-language guide to the whole system, with flowcharts, a step-by-step example and a glossary.
@@ -14,6 +54,7 @@ It is built around one idea: **AI does the reading, a person makes the decision,
 
 ## Contents
 
+- [What it's for](#what-its-for) · [Who it's for](#who-its-for) · [Why a person still approves](#why-a-person-still-approves-every-invoice) · [Project status](#project-status)
 - [How it works](#how-it-works) (full guide: [docs/HOW-IT-WORKS.md](docs/HOW-IT-WORKS.md))
 - [Features](#features)
 - [Safety by design](#safety-by-design)
